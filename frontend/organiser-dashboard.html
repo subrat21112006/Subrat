@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organiser Dashboard - Event Management System</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Event Management System</span>
+            </div>
+            <div class="nav-user">
+                <span id="userName">Organiser</span>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Organiser Dashboard</h1>
+            <p>Create and manage your events</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('myevents')">My Events</button>
+            <button class="tab" onclick="switchTab('create')">Create Event</button>
+        </div>
+
+        <!-- My Events Tab -->
+        <div id="myeventsTab" class="tab-content active">
+            <div class="events-grid" id="myEventsGrid">
+                <div class="loading">Loading your events...</div>
+            </div>
+        </div>
+
+        <!-- Create Event Tab -->
+        <div id="createTab" class="tab-content">
+            <div class="create-event-form">
+                <h2>Request New Event</h2>
+                <p class="form-note">Submit your event for faculty approval</p>
+                
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" id="eventTitle" placeholder="Enter event title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eventDescription" rows="4" placeholder="Enter event description" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Event Date & Time</label>
+                        <input type="datetime-local" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Venue</label>
+                        <input type="text" id="eventVenue" placeholder="Event venue" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Maximum Participants</label>
+                    <input type="number" id="eventCapacity" placeholder="100" min="1" value="100" required>
+                </div>
+
+                <button class="btn-primary" onclick="handleRequestEvent()">
+                    <span id="createBtnText">Submit for Approval</span>
+                    <div id="createBtnSpinner" class="spinner" style="display: none;"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEventModal()">&times;</button>
+            <h2 id="modalEventTitle">Event Title</h2>
+            
+            <div class="status-badge" id="modalEventStatus"></div>
+            
+            <p id="modalEventDescription">Event Description</p>
+            
+            <div class="modal-details">
+                <div class="detail-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span id="modalEventDate">Date</span>
+                </div>
+                <div class="detail-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span id="modalEventVenue">Venue</span>
+                </div>
+                <div class="detail-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span id="modalEventCapacity">Capacity</span>
+                </div>
+            </div>
+
+            <div class="modal-actions" id="modalActions"></div>
+        </div>
+    </div>
+
+    <script src="js/organiser-dashboard.js"></script>
+</body>
+</html>
